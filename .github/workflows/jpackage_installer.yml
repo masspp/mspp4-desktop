@@ -187,7 +187,16 @@ jobs:
           --description "Interoperable Mass Spectrometry Viewer" \
           --copyright "Copyright © 2025 Mass++ Users Group"
 
-    - name: Rename created installer
+    - name: Rename created installer (Linux)
+      if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04'
+      run: |
+        cd installers
+        . /etc/os-release
+        fname=(*.deb)
+        mv -- "$fname" "${fname%.deb}.${VERSION_ID//./_}.deb"
+      shell: bash
+
+    - name: Rename created installer (macOS)
       if: matrix.os == 'macos-latest' || matrix.os == 'macos-15-intel'
       run: |
         cd installers
